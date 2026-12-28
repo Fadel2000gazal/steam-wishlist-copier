@@ -51,12 +51,12 @@ Ways to help, big or small:
 - **Want to take it further?** Fork it and make your own version, for Firefox for example.
 
 ## Did the AI use your code?
-AI learns from other people's code, and I can't always tell where something came from. If the AI used your code here and you don't like it, please open an issue. **I will definitely stop the project.**
+AI learns from other people's code, and I can't always tell where something came from. If the AI used your code here and you don't like it, **just message me (open an issue) and I will take the project down or archive it.**
 
 I vibe code a lot, but I'm trying to learn. I only post things that fix an inconvenience I had myself.
 
 ## Who made this
 - **Code: 100% Claude**, an AI made by Anthropic. Claude also wrote this page.
-- **Fadel:** the idea, the decisions and trying it on real wishlists.
+- **Me:** the idea, the decisions and trying it on real wishlists.
 
-GitHub shows Fadel's name on the files because they were uploaded from his account.
+GitHub shows my account on the files because they were uploaded from it.

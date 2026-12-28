@@ -1,4 +1,4 @@
-// VIBE CODED: an AI (Claude) wrote this code from Fadel's ideas. MIT License.
+// VIBE CODED: an AI (Claude) wrote this code from the owner's ideas. MIT License.
 //
 // This runs the entire copy process in the background. Unlike the popup,
 // a service worker keeps running even if the popup closes or loses focus.

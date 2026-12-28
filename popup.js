@@ -1,4 +1,4 @@
-// VIBE CODED: an AI (Claude) wrote this code from Fadel's ideas. MIT License.
+// VIBE CODED: an AI (Claude) wrote this code from the owner's ideas. MIT License.
 const sourceInput = document.getElementById("sourceInput");
 const startBtn = document.getElementById("startBtn");
 const statusEl = document.getElementById("status");

@@ -1,4 +1,4 @@
-// VIBE CODED: an AI (Claude) wrote this code from Fadel's ideas. MIT License.
+// VIBE CODED: an AI (Claude) wrote this code from the owner's ideas. MIT License.
 //
 // Runs at document_start, in the page's own JS world (not the extension's
 // isolated world), BEFORE the wishlist page's own scripts run. It replaces
