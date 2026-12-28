@@ -50,6 +50,11 @@ Ways to help, big or small:
 - **Can code?** Send a pull request. Rewriting the AI's code properly is very welcome, even all of it.
 - **Want to take it further?** Fork it and make your own version, for Firefox for example.
 
+## Did the AI use your code?
+AI learns from other people's code, and I can't always tell where something came from. If the AI used your code here and you don't like it, please open an issue. **I will definitely stop the project.**
+
+I vibe code a lot, but I'm trying to learn. I only post things that fix an inconvenience I had myself.
+
 ## Who made this
 - **Code: 100% Claude**, an AI made by Anthropic. Claude also wrote this page.
 - **Fadel:** the idea, the decisions and trying it on real wishlists.
