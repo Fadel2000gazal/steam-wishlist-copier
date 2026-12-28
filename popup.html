@@ -116,6 +116,13 @@
     .vibe { background: #2a1f16; border-bottom: 1px solid #5c4526; color: #e8ca9e; padding: 9px 18px; font-size: 12.5px; line-height: 1.5; }
     .vibe a { color: #67c1f5; }
 
+    .about { margin-top: 14px; background: #16232f; border: 1px solid #2a3f5a; border-radius: 6px; padding: 11px 13px; font-size: 12.5px; line-height: 1.5; color: #b4c1cc; }
+    .about-top { display: flex; justify-content: space-between; margin-bottom: 3px; }
+    .about-top b { color: #fff; font-size: 13.5px; }
+    .about-links { display: flex; gap: 7px; margin-top: 9px; }
+    .about-links a { flex: 1; text-align: center; padding: 7px 4px; border-radius: 5px; background: #2a3f5a; color: #fff; text-decoration: none; font-size: 12px; }
+    .about-links a:hover, .about-links a:focus-visible { background: #3c5a7d; }
+
     label.check { display: flex; align-items: center; gap: 7px; margin: 11px 0 0; font-weight: 400; cursor: pointer; }
 
     button#startBtn {
@@ -304,6 +311,16 @@
     <div id="log"></div>
     <div class="log-actions" id="logActions">
       <button id="copyBtn">📋 Copy output</button>
+    </div>
+
+    <div class="about">
+      <div class="about-top"><b>Steam Wishlist Copier</b><span id="version"></span></div>
+      <div>By Fadel2000gazal. Free and open source.</div>
+      <div class="about-links">
+        <a href="https://github.com/Fadel2000gazal/steam-wishlist-copier" target="_blank">GitHub page</a>
+        <a href="https://github.com/Fadel2000gazal/steam-wishlist-copier/issues" target="_blank">Report a problem</a>
+        <a href="https://github.com/Fadel2000gazal/steam-wishlist-copier/releases" target="_blank">What is new</a>
+      </div>
     </div>
 
     <div class="footer-note">Unofficial tool · not affiliated with Valve or Steam</div>

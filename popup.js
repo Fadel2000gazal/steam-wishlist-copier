@@ -10,6 +10,8 @@ const tabWarning = document.getElementById("tabWarning");
 const copyBtn = document.getElementById("copyBtn");
 const logActions = document.getElementById("logActions");
 
+document.getElementById("version").textContent = "Version " + chrome.runtime.getManifest().version;
+
 let currentLogLines = [];
 
 infoToggle.addEventListener("click", () => {

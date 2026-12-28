@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Steam Wishlist Copier",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "Copies a public Steam wishlist into yours. Vibe coded: written with AI. Unofficial, not affiliated with Valve or Steam.",
   "permissions": [
     "cookies",
