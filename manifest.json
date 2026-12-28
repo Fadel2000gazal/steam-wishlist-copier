@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Steam Wishlist Copier",
+  "version": "1.4.1",
+  "description": "Copies a public Steam wishlist into yours. Vibe coded: written with AI. Unofficial, not affiliated with Valve or Steam.",
+  "permissions": [
+    "cookies",
+    "tabs",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://store.steampowered.com/*",
+    "https://api.steampowered.com/*",
+    "https://steamcommunity.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://store.steampowered.com/wishlist/*"
+      ],
+      "js": [
+        "wishlist_io_override.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Steam Wishlist Copier (unofficial, not affiliated with Valve/Steam)",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  }
+}

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Steam Wishlist Copier</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: 400px;
+      font-family: -apple-system, "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(180deg, #1b2838 0%, #0f1923 100%);
+      color: #c7d5e0;
+      padding: 0;
+      margin: 0;
+      font-size: 14px;
+    }
+
+    header {
+      padding: 16px 18px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #2a3f5a;
+    }
+    header .icon {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: 7px;
+    }
+    header h1 {
+      font-size: 16px;
+      color: #ffffff;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    header .sub {
+      font-size: 12px;
+      color: #8394a3;
+      margin-top: 2px;
+    }
+
+    .content { padding: 14px 18px 16px; }
+
+    .info-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      background: #16232f;
+      border: 1px solid #2a3f5a;
+      border-radius: 6px;
+      padding: 9px 12px;
+      font-size: 13px;
+      color: #67c1f5;
+      user-select: none;
+      margin-bottom: 11px;
+      font-weight: 600;
+    }
+    .info-toggle:hover { border-color: #3c5266; }
+    .info-toggle .chevron {
+      transition: transform 0.15s ease;
+      font-size: 11px;
+      color: #8394a3;
+    }
+    .info-toggle.open .chevron { transform: rotate(180deg); }
+
+    #instructions {
+      display: none;
+      background: #16232f;
+      border: 1px solid #2a3f5a;
+      border-top: none;
+      border-radius: 0 0 6px 6px;
+      margin-top: -11px;
+      margin-bottom: 11px;
+      padding: 11px 13px 12px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #b4c1cc;
+    }
+    #instructions.open { display: block; }
+    #instructions ol { margin: 5px 0 9px 18px; padding: 0; }
+    #instructions li { margin-bottom: 4px; }
+    #instructions .note {
+      background: #2a1f16;
+      border-left: 3px solid #e0a95c;
+      padding: 7px 9px;
+      border-radius: 3px;
+      color: #e8ca9e;
+      margin-top: 7px;
+      font-size: 12.5px;
+    }
+    #instructions strong { color: #eef4f9; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin: 0 0 6px;
+      color: #9aa7b3;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 10px;
+      border-radius: 5px;
+      border: 1px solid #2a3f5a;
+      background: #0f1923;
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: #66c0f4; }
+
+    .vibe { background: #2a1f16; border-bottom: 1px solid #5c4526; color: #e8ca9e; padding: 9px 18px; font-size: 12.5px; line-height: 1.5; }
+    .vibe a { color: #67c1f5; }
+
+    label.check { display: flex; align-items: center; gap: 7px; margin: 11px 0 0; font-weight: 400; cursor: pointer; }
+
+    button#startBtn {
+      margin-top: 13px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #66c0f4, #1a9fff);
+      color: #0f1923;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+    button#startBtn:hover:not(:disabled) { filter: brightness(1.08); }
+    button#startBtn:disabled {
+      background: #2a3f5a;
+      color: #7c8894;
+      cursor: not-allowed;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6c7a89;
+      flex-shrink: 0;
+    }
+    .dot.good { background: #a3d977; }
+    .dot.bad { background: #e05c5c; }
+    .dot.busy { background: #e0c04c; animation: pulse 1s infinite; }
+    @keyframes pulse { 50% { opacity: 0.35; } }
+    #status { color: #b4c1cc; }
+
+    #log {
+      margin-top: 10px;
+      background: #0a141d;
+      border: 1px solid #2a3f5a;
+      border-radius: 6px;
+      padding: 9px 11px;
+      height: 260px;
+      overflow-y: auto;
+      font-family: "SF Mono", Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      display: none;
+    }
+    #log.visible { display: block; }
+    .ok { color: #a3d977; }
+    .fail { color: #e05c5c; }
+    .skip { color: #8394a3; }
+    .heading { color: #67c1f5; }
+
+    /* Summary section styling */
+    .summaryTitle {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+    .catAdded { color: #7fe08a; }
+    .catUnavailable { color: #d9a24b; }
+    .catDup { color: #6fc4e8; }
+    .catOwned { color: #c79df2; }
+    .catMature { color: #f28fa3; }
+
+    .log-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 6px;
+    }
+    .log-actions.visible { display: flex; }
+    .log-actions:not(.visible) { display: none; }
+    #copyBtn {
+      background: #16232f;
+      border: 1px solid #2a3f5a;
+      color: #a8b6c3;
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    #copyBtn:hover { border-color: #66c0f4; color: #ffffff; }
+    #copyBtn.copied { color: #a3d977; border-color: #3a5a3a; }
+
+    .footer-note {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid #2a3f5a;
+      font-size: 10.5px;
+      color: #5a6b7a;
+      text-align: center;
+    }
+
+    #tabWarning {
+      display: none;
+      background: #16232f;
+      border-bottom: 1px solid #2a3f5a;
+      color: #8fc4e8;
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 8px 18px;
+    }
+    #tabWarning.visible {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img class="icon" src="icon48.png" alt="" />
+    <div>
+      <h1>Steam Wishlist Copier</h1>
+      <div class="sub">Merge a public wishlist into yours</div>
+    </div>
+  </header>
+
+  <div class="vibe">⚠️ <strong>Vibe coded.</strong> An AI (Claude) wrote all the code, because I'm a complete beginner. Expect mistakes. Free and open source: <a href="https://github.com/Fadel2000gazal/steam-wishlist-copier" target="_blank">use it or make it better</a>.</div>
+
+  <div id="tabWarning">
+    ℹ️ A background tab briefly opens to read the source wishlist — feel free to keep browsing normally, no need to wait on it or leave it alone.
+  </div>
+
+  <div class="content">
+    <div class="info-toggle" id="infoToggle">
+      <span>ℹ️ How this works</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div id="instructions">
+      <strong>Steps:</strong>
+      <ol>
+        <li>Log into the Steam account you want games <strong>added to</strong>, in this browser.</li>
+        <li>Paste the <strong>source</strong> wishlist link below (the one you want to copy from — any sort/filter in the link is ignored automatically, the full list is always used). It must be set to <strong>Public</strong> — see "Make a wishlist public" below if you're not sure it is.</li>
+        <li>Click <strong>Copy to my wishlist</strong>.</li>
+      </ol>
+      Games you already have are detected and skipped as duplicates automatically — safe to run more than once.
+
+      <div class="note">
+        📌 <strong>Make a wishlist public</strong> — on the source account:
+        <ol>
+          <li>Go to your Steam profile → <strong>Edit Profile</strong> → <strong>Privacy Settings</strong>.</li>
+          <li>Set <strong>"My profile"</strong> to <strong>Public</strong>.</li>
+          <li>Set <strong>"Game details"</strong> (controls wishlist visibility) to <strong>Public</strong> as well.</li>
+          <li>Save changes.</li>
+          <li>Copy the wishlist link from the address bar while viewing it at <em>store.steampowered.com/wishlist/profiles/…</em></li>
+        </ol>
+      </div>
+
+      <div class="note">
+        🔒 Nothing is sent anywhere outside your browser. This only talks to Steam's own websites using your existing login — no passwords or cookies are typed, stored, or shared.
+        <br /><br />
+        📄 To read large wishlists fully, it briefly opens a background tab to fetch the data — feel free to keep using your browser normally while that happens, no need to leave it alone.
+        <br /><br />
+        🌍 Games Steam won't add to your wishlist — usually because they aren't sold in your store region — are detected and listed separately instead of showing up as unexplained failures.
+        <br /><br />
+        🔞 Some games ask your age first. Tick <strong>I'm over 18</strong> to add those too. This tells Steam your answer in this browser, so its age question also stops showing while you browse. Without the tick, those games are listed at the end with links.
+      </div>
+
+      <div class="note">
+        This is an independent, unofficial tool. It is not made by, affiliated with, or endorsed by Valve Corporation or Steam.
+      </div>
+    </div>
+
+    <label for="sourceInput">Source wishlist URL or SteamID64</label>
+    <input type="text" id="sourceInput" placeholder="https://store.steampowered.com/wishlist/profiles/765..." />
+
+    <label class="check"><input type="checkbox" id="over18" /> I'm over 18: also add games that ask for my age</label>
+
+    <button id="startBtn">Copy to my wishlist</button>
+
+    <div class="status-row">
+      <div class="dot" id="statusDot"></div>
+      <div id="status">Checking sign-in status...</div>
+    </div>
+
+    <div id="log"></div>
+    <div class="log-actions" id="logActions">
+      <button id="copyBtn">📋 Copy output</button>
+    </div>
+
+    <div class="footer-note">Unofficial tool · not affiliated with Valve or Steam</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
